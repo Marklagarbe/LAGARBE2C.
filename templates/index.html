@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Filipino Food Exploration</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🇵🇭 Filipino Food Exploration</h1>
+    <p style="text-align:center;">Discover the best Filipino dishes and explore the rich flavors of the Philippines.</p>
+
+    <div style="text-align:center; margin-bottom: 20px;">
+      {% if 'user_id' in session %}
+        <a href="{{ url_for('dashboard') }}" class="btn">Dashboard</a>
+        <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="btn">Login</a>
+        <a href="{{ url_for('register') }}" class="btn">Register</a>
+      {% endif %}
+    </div>
+
+    <div style="text-align:center;">
+      {% for food in foods %}
+        <div class="food-card">
+          <img src="{{ food.image_url }}" alt="{{ food.name }}">
+          <div class="details">
+            <h3>{{ food.name }}</h3>
+            <p>{{ food.description }}</p>
+          </div>
+        </div>
+      {% else %}
+        <p>No food items available yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Food | Filipino Food Exploration</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Edit Food Item</h1>
+    <form method="POST" action="{{ url_for('edit_food', id=food.id) }}">
+      <input type="text" name="name" value="{{ food.name }}" required>
+      <input type="text" name="description" value="{{ food.description }}" required>
+      <input type="text" name="image_url" value="{{ food.image_url }}" required>
+      <button type="submit">Save Changes</button>
+    </form>
+    <div style="text-align:center;">
+      <a href="{{ url_for('dashboard') }}" class="btn">Back to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>
